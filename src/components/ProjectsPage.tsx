@@ -5,23 +5,20 @@ const ProjectsPage = () => {
   const projects = [
     {
       id: '1',
-      title: 'Fliq - Text Social Platform',
+      title: 'Routiq - Personal OS',
       description:
-        'A modern swipe-based social media platform focused on short-form text content. Built for fast content consumption, users can create, like, save, and interact with high-signal posts through a minimal and engaging mobile-first experience.',
+        'A personal operating system that brings tasks, habits, routines, focus sessions, notes and workouts together in one place, with a two-way sync to Google Calendar. Drop a task on the calendar and it becomes an event.',
       technologies: [
-        'React Native',
-        'Node.js',
-        'Fastify',
         'TypeScript',
-        'PostgreSQL',
-        'Prisma',
-        'Redis',
-        'AWS'
+        'Google Calendar API',
+        'Google OAuth',
+        'Habit Tracking',
+        'Focus Timer'
       ],
       year: '2026',
-      category: 'Social Media Platform',
-      liveLink: 'https://fliq.shamil.info',
-      image: '/images/fliq.png'
+      category: 'Productivity Platform',
+      liveLink: 'https://daily.kayanflow.com/',
+      image: '/images/routiq.png'
     },
     // {
     //   id: '2',
