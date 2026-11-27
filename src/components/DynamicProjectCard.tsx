@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
 
 interface Project {
   id: string;
@@ -32,7 +31,14 @@ const DynamicProjectCard: React.FC<DynamicProjectCardProps> = ({ project }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [mounted, setMounted] = useState(false);
 
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    setMounted(true);
+    if (!project.image) return;
+    // Warm the cache so the modal image is already decoded when opened.
+    const img = new window.Image();
+    img.decoding = "async";
+    img.src = project.image;
+  }, [project.image]);
 
   useEffect(() => {
     if (!isExpanded) return;
@@ -154,13 +160,15 @@ const DynamicProjectCard: React.FC<DynamicProjectCardProps> = ({ project }) => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 md:items-stretch">
                 <div className="relative aspect-[16/10] self-start rounded-md border border-gray-100 overflow-hidden bg-gray-100">
                   {project.image ? (
-                    <Image
+                    // eslint-disable-next-line @next/next/no-img-element -- pre-sized webp, avoids on-demand optimizer latency
+                    <img
                       src={project.image}
                       alt={project.title}
-                      fill
-                      className="object-cover object-top"
-                      sizes="(max-width: 768px) 100vw, 380px"
-                      priority
+                      width={1200}
+                      height={750}
+                      decoding="async"
+                      fetchPriority="high"
+                      className="absolute inset-0 w-full h-full object-cover object-top"
                     />
                   ) : (
                     <div className="absolute inset-0 flex items-center justify-center">

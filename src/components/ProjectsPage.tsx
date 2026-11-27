@@ -18,7 +18,7 @@ const ProjectsPage = () => {
       year: '2026',
       category: 'Productivity Platform',
       liveLink: 'https://os.shamil.info',
-      image: '/images/routiq.png'
+      image: '/images/routiq.webp'
     },
     // {
     //   id: '2',
