@@ -17,7 +17,7 @@ const ProjectsPage = () => {
       ],
       year: '2026',
       category: 'Productivity Platform',
-      liveLink: 'https://daily.kayanflow.com/',
+      liveLink: 'https://os.shamil.info',
       image: '/images/routiq.png'
     },
     // {
