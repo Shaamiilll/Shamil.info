@@ -61,7 +61,7 @@ const DynamicProjectCard: React.FC<DynamicProjectCardProps> = ({ project }) => {
           transition={layoutSpring}
           className="w-full text-left cursor-pointer overflow-hidden bg-white h-16 sm:h-[4.5rem] md:h-20 group"
           whileHover={{ backgroundColor: "rgba(249, 250, 251, 0.95)" }}
-          style={{ borderRadius: 16 }}
+          style={{ borderRadius: 8 }}
         >
           <div className="flex items-center justify-between h-full px-4 sm:px-5 md:px-6">
             <div className="flex flex-col min-w-0 flex-1 pr-3 sm:pr-4">
@@ -115,7 +115,7 @@ const DynamicProjectCard: React.FC<DynamicProjectCardProps> = ({ project }) => {
             layoutId={shellId}
             transition={layoutSpring}
             className="pointer-events-auto w-full max-w-3xl max-h-[min(90vh,820px)] overflow-y-auto bg-white shadow-xl"
-            style={{ borderRadius: 24 }}
+            style={{ borderRadius: 10 }}
           >
             <motion.div
               initial={{ opacity: 0 }}
@@ -152,13 +152,13 @@ const DynamicProjectCard: React.FC<DynamicProjectCardProps> = ({ project }) => {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 md:items-stretch">
-                <div className="relative aspect-[16/10] md:aspect-auto md:min-h-[240px] rounded-xl overflow-hidden bg-gray-100">
+                <div className="relative aspect-[16/10] self-start rounded-md border border-gray-100 overflow-hidden bg-gray-100">
                   {project.image ? (
                     <Image
                       src={project.image}
                       alt={project.title}
                       fill
-                      className="object-cover"
+                      className="object-cover object-top"
                       sizes="(max-width: 768px) 100vw, 380px"
                       priority
                     />
