@@ -1,8 +1,24 @@
 // File: components/SocialLinks.js
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+
+const EMAIL = "connect@shamil.info";
 
 const SocialLinks = () => {
+  const [hovered, setHovered] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const handleEmailClick = async (e: React.MouseEvent) => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      e.preventDefault();
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // clipboard unavailable: fall through to the mailto link
+    }
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: -15 }}
@@ -31,16 +47,39 @@ const SocialLinks = () => {
         </svg>
       </motion.a>
       {/* Email */}
-      <motion.a
-        href="mailto:shamilamiyan@gmail.com"
-        whileHover={{ scale: 1.1 }}
-        className="text-gray-600 hover:text-red-500"
+      <div
+        className="relative"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
       >
-        <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z" />
-          <path d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z" />
-        </svg>
-      </motion.a>
+        <motion.a
+          href={`mailto:${EMAIL}`}
+          onClick={handleEmailClick}
+          onFocus={() => setHovered(true)}
+          onBlur={() => setHovered(false)}
+          aria-label={`Email ${EMAIL}`}
+          whileHover={{ scale: 1.1 }}
+          className="block text-gray-600 hover:text-red-500"
+        >
+          <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z" />
+            <path d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z" />
+          </svg>
+        </motion.a>
+        <AnimatePresence>
+          {(hovered || copied) && (
+            <motion.span
+              initial={{ opacity: 0, y: -4, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -4, scale: 0.95 }}
+              transition={{ duration: 0.15 }}
+              className="absolute right-0 top-full mt-2 z-20 whitespace-nowrap rounded-full bg-gray-900 px-3 py-1 text-xs font-medium text-white shadow-lg pointer-events-none"
+            >
+              {copied ? "Copied ✓" : EMAIL}
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </div>
       {/* Instagram */}
       {/* <motion.a
         href="https://www.instagram.com/shaamiilll" // <-- Replace with your actual IG

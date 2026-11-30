@@ -3,7 +3,6 @@ import React from "react";
 import { motion } from "framer-motion";
 import AboutSection from "./sections/AboutSection";
 import SkillsSection from "./sections/SkillsSection";
-import ContactSection from "./sections/ContactSection";
 
 const HomePage = () => {
   return (
@@ -16,7 +15,6 @@ const HomePage = () => {
     >
       <AboutSection />
       <SkillsSection />
-      <ContactSection />
     </motion.div>
   );
 };
